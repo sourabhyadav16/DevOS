@@ -1,0 +1,144 @@
+.os-window {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--surface-window);
+  backdrop-filter: blur(24px);
+  box-shadow: var(--shadow-window);
+  overflow: hidden;
+  transition: box-shadow 0.16s ease, opacity 0.16s ease, transform 0.16s ease;
+}
+
+.os-window.focused {
+  box-shadow: var(--shadow-window-focused);
+}
+
+.os-window.minimized {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px) scale(0.95);
+}
+
+.os-window.maximized {
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: calc(100vh - var(--taskbar-height)) !important;
+  border-radius: 0;
+}
+
+.os-window.dragging,
+.os-window.resizing {
+  transition: none;
+}
+
+/* Titlebar */
+.window-titlebar {
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 10px 0 12px;
+  background: var(--surface-window-header);
+  border-bottom: 1px solid var(--border-subtle);
+  cursor: grab;
+}
+
+.os-window.dragging .window-titlebar {
+  cursor: grabbing;
+}
+
+.os-window.maximized .window-titlebar {
+  cursor: default;
+}
+
+.window-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.window-app-icon {
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.window-title-text {
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.window-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.win-ctrl-btn {
+  width: 26px;
+  height: 24px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  color: var(--text-secondary);
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.win-ctrl-btn:hover {
+  background: var(--surface-active);
+  color: var(--text-primary);
+}
+
+.win-ctrl-close:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* Window Body */
+.window-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: text;
+}
+
+.app-crash {
+  padding: 20px;
+  color: var(--danger);
+  font-size: 13px;
+}
+
+/* 8-Direction Resize Handles */
+.resize-handle {
+  position: absolute;
+  z-index: 10;
+}
+
+.os-window.maximized .resize-handle {
+  display: none;
+}
+
+.resize-n { top: 0; left: 8px; right: 8px; height: 5px; cursor: n-resize; }
+.resize-s { bottom: 0; left: 8px; right: 8px; height: 5px; cursor: s-resize; }
+.resize-e { right: 0; top: 8px; bottom: 8px; width: 5px; cursor: e-resize; }
+.resize-w { left: 0; top: 8px; bottom: 8px; width: 5px; cursor: w-resize; }
+.resize-ne { top: 0; right: 0; width: 10px; height: 10px; cursor: ne-resize; }
+.resize-nw { top: 0; left: 0; width: 10px; height: 10px; cursor: nw-resize; }
+.resize-se { bottom: 0; right: 0; width: 12px; height: 12px; cursor: se-resize; }
+.resize-sw { bottom: 0; left: 0; width: 10px; height: 10px; cursor: sw-resize; }

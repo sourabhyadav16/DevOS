@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-wallpaper="aurora">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevOS — Browser Desktop Environment</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/desktop.css" />
+  <link rel="stylesheet" href="css/windows.css" />
+  <link rel="stylesheet" href="css/apps.css" />
+</head>
+<body>
+  <div id="os-root" class="os-root">
+    <!-- Desktop Surface -->
+    <main id="desktop" class="desktop" aria-label="Desktop">
+      <div id="desktop-icons" class="desktop-icons" role="list" aria-label="Desktop Shortcuts"></div>
+      <div id="window-layer" class="window-layer" aria-label="Open Windows"></div>
+    </main>
+
+    <!-- Custom Desktop / Window Context Menu -->
+    <div id="context-menu" class="context-menu hidden" role="menu" aria-hidden="true"></div>
+
+    <!-- Start Menu -->
+    <section id="start-menu" class="start-menu hidden" aria-label="Start Menu" aria-hidden="true">
+      <div class="start-menu-header">
+        <div class="start-user-badge">
+          <span class="start-avatar" aria-hidden="true">D</span>
+          <div>
+            <div class="start-user-name">dev</div>
+            <div class="start-user-host">dev@devos.local</div>
+          </div>
+        </div>
+        <div class="start-search-wrap">
+          <input
+            type="search"
+            id="start-search"
+            class="start-search"
+            placeholder="Search apps..."
+            autocomplete="off"
+            aria-label="Search installed apps"
+          />
+        </div>
+      </div>
+      <div class="start-menu-section-label">Applications</div>
+      <div id="start-apps-list" class="start-apps-list" role="list"></div>
+      <div class="start-menu-footer">
+        <button type="button" id="start-theme-btn" class="start-footer-btn" title="Toggle Dark/Light Theme">
+          <span aria-hidden="true">◐</span>
+          <span>Toggle Theme</span>
+        </button>
+        <button type="button" id="start-settings-btn" class="start-footer-btn" title="Open Settings">
+          <span aria-hidden="true">⚙</span>
+          <span>Settings</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Toast Notification Stack -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+    <!-- Taskbar -->
+    <footer id="taskbar" class="taskbar" role="navigation" aria-label="Taskbar">
+      <div class="taskbar-left">
+        <button
+          type="button"
+          id="start-button"
+          class="start-button"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="start-menu"
+          title="Start Menu (Alt+Space)"
+        >
+          <span class="start-logo" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="start-label">DevOS</span>
+        </button>
+      </div>
+
+      <div id="taskbar-windows" class="taskbar-windows" role="list" aria-label="Running Applications"></div>
+
+      <div class="taskbar-tray">
+        <button
+          type="button"
+          id="tray-theme-toggle"
+          class="tray-icon-btn"
+          title="Switch Theme"
+          aria-label="Switch Theme"
+        >◐</button>
+        <div id="tray-clock" class="tray-clock" title="System Clock">
+          <span id="clock-time" class="clock-time">--:--</span>
+          <span id="clock-date" class="clock-date">----</span>
+        </div>
+        <button
+          type="button"
+          id="show-desktop-btn"
+          class="show-desktop-btn"
+          title="Minimize All Windows"
+          aria-label="Minimize All Windows"
+        ></button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Core OS Modules -->
+  <script defer src="js/core/eventBus.js"></script>
+  <script defer src="js/core/vfs.js"></script>
+  <script defer src="js/core/notifications.js"></script>
+  <script defer src="js/core/appRegistry.js"></script>
+  <script defer src="js/core/windowManager.js"></script>
+  <script defer src="js/core/desktop.js"></script>
+  <script defer src="js/core/taskbar.js"></script>
+
+  <!-- Built-in Applications -->
+  <script defer src="js/apps/terminal.js"></script>
+  <script defer src="js/apps/fileExplorer.js"></script>
+  <script defer src="js/apps/textEditor.js"></script>
+  <script defer src="js/apps/calculator.js"></script>
+  <script defer src="js/apps/settings.js"></script>
+
+  <!-- OS Bootstrapper -->
+  <script defer src="js/main.js"></script>
+</body>
+</html>
